@@ -44,7 +44,10 @@ A single reusable script `daily_report.py` (Python 3, stdlib only) handles the
 2. `python3 daily_report.py [YYYY-MM-DD] --work "<English report text>"`
    - Skip nothing on dates, but use the provided text as the
      "What did you work on today?" content.
-   - Print the **complete pre-filled form URL** (everything URL-encoded).
+   - Print the **complete pre-filled form URL** (everything URL-encoded) to
+     stdout (the saved-path notice goes to stderr).
+   - Also **save the report** to `reports/YYYY-MM-DD.md` (report text + link)
+     for local viewing and version history.
 
 Daily flow: run usage (1) → Claude rewrites commits into fluent English → run
 usage (2) with that text → hand the link to Barry.
@@ -112,6 +115,13 @@ Pre-fill URL base:
 - `AUTHOR = "barry018.infinity@gmail.com"`
 - `FORM` base URL + the entry-ID map above.
 - `NAME = "Barry"`
+
+## Version control
+
+The folder is a git repo tracking `origin =
+https://github.com/fastcode555/daily_report.git` (branch `main`). Both the
+script and the generated `reports/*.md` are committed so reports are viewable
+and versioned across machines. `.claude/` and `.playwright-mcp/` are gitignored.
 
 ## Out of scope (YAGNI)
 
