@@ -1,0 +1,9 @@
+# Claude Code local settings
+.claude/
+
+# Playwright MCP scratch output
+.playwright-mcp/
+
+# Python
+__pycache__/
+*.pyc
